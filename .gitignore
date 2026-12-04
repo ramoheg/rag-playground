@@ -1,14 +1,22 @@
 # Python-generated files
 __pycache__/
 *.py[oc]
+*.pyc
 build/
 dist/
 wheels/
 *.egg-info
 chroma_data/
 
+# Tool caches
+.ruff_cache/
+.pytest_cache/
+
 # Virtual environments
 .venv
 
 # API-Keys
 .env
+
+# Editors
+.idea/
