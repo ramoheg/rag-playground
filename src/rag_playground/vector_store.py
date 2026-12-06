@@ -1,7 +1,7 @@
 from typing import NamedTuple
 
 import chromadb
-from chromadb.api.models.Collection import Collection  # pyright: ignore[reportMissingTypeStubs]
+from chromadb import Collection
 from chromadb.api.types import Metadata, Where
 
 DATABASE_PATH: str = "chroma_data"
@@ -10,7 +10,7 @@ DATABASE_PATH: str = "chroma_data"
 class SearchHit(NamedTuple):
     distance: float
     text: str
-    metadata: Metadata
+    metadata: Metadata | None
 
 
 def get_collection(name: str) -> Collection:
