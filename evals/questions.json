@@ -1,0 +1,104 @@
+[
+    {
+        "question": "When do I need a doctor's note?",
+        "found": true,
+        "expected_section": "Sick Leave",
+        "expected_facts": ["fourth day"]
+    },
+    {
+        "question": "When is the Christmas party?",
+        "found": false,
+        "expected_section": null,
+        "expected_facts": []
+    },
+    {
+        "question": "How many hours do I need to work per week?",
+        "found": true,
+        "expected_section": "Working Hours",
+        "expected_facts": ["42"]
+    },
+    {
+        "question": "Can I work overtime?",
+        "found": true,
+        "expected_section": "Working Hours",
+        "expected_facts": ["approv"]
+    },
+    {
+        "question": "What happens with overtime I don't compensate?",
+        "found": true,
+        "expected_section": "Working Hours",
+        "expected_facts": ["expires", "six months"]
+    },
+    {
+        "question": "How many vacation days does a 55-year-old get in total?",
+        "found": true,
+        "expected_section": "Vacation and Time Off",
+        "expected_facts": ["30"]
+    },
+    {
+        "question": "Do I get equipment for remote work?",
+        "found": true,
+        "expected_section": "Remote Work",
+        "expected_facts": ["laptop", "monitor", "headset"]
+    },
+    {
+        "question": "Can I work from home five days a week?",
+        "found": true,
+        "expected_section": "Remote Work",
+        "expected_facts": ["three days"]
+    },
+    {
+        "question": "Where do I report phishing emails?",
+        "found": true,
+        "expected_section": "IT and Security",
+        "expected_facts": ["security team"]
+    },
+    {
+        "question": "Is there a company gym?",
+        "found": false,
+        "expected_section": null,
+        "expected_facts": []
+    },
+    {
+        "question": "What is the dress code?",
+        "found": false,
+        "expected_section": null,
+        "expected_facts": []
+    },
+    {
+        "question": "How many vacation days to interns get",
+        "found": false,
+        "expected_section": null,
+        "expected_facts": []
+    },
+    {
+        "question": "Are train tickets reimbursed?",
+        "found": true,
+        "expected_section": "Expenses",
+        "expected_facts": ["two hours"]
+    },
+    {
+        "question": "How much can a hotel cost per night?",
+        "found": true,
+        "expected_section": "Expenses",
+        "expected_facts": ["180"]
+    },
+    {
+        "question": "Can I come to the office at 6 a.m.?",
+        "found": true,
+        "expected_section": "Office and Facilities",
+        "expected_facts": ["badge"]
+    },
+    {
+        "question": "When do I need to ask for a three-week vacation?",
+        "found": true,
+        "expected_section": "Vacation and Time Off",
+        "expected_facts": ["two months"]
+    },
+    {
+        "question": "I'm moving apartments, do I get a day off?",
+        "found": true,
+        "expected_section": "Vacation and Time Off",
+        "expected_facts": ["one day"]
+    }
+]
