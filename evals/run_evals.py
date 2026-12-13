@@ -11,8 +11,11 @@ from rag_playground.ingest import ingest_file
 from rag_playground.vector_store import get_collection
 
 COLLECTION_NAME: str = "documents"
-HANDBOOK_PATH: Path = Path("exercises/data/handbook.md")
 QUESTIONS_PATH: Path = Path("evals/questions.json")
+DOCUMENT_PATHS: list[Path] = [
+    Path("exercises/data/handbook.md"),
+    Path("exercises/data/it-guide.md"),
+]
 
 
 class EvalCase(BaseModel):
@@ -35,7 +38,7 @@ def load_cases(path: Path) -> list[EvalCase]:
 
 
 def evaluate(client: Anthropic, collection: Collection, case: EvalCase) -> EvalResult:
-    answer = answer_question(client, collection, case.question, n_results=1)
+    answer = answer_question(client, collection, case.question)
 
     found_ok: bool = answer.found == case.found
     section_ok: bool | None = None
@@ -79,7 +82,9 @@ def main() -> None:
     client: Anthropic = Anthropic()
 
     collection: Collection = get_collection(COLLECTION_NAME)
-    ingest_file(collection, HANDBOOK_PATH)
+
+    for path in DOCUMENT_PATHS:
+        ingest_file(collection, path)
 
     cases: list[EvalCase] = load_cases(QUESTIONS_PATH)
     results: list[EvalResult] = []
