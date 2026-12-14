@@ -8,9 +8,8 @@ from pydantic import BaseModel, TypeAdapter
 
 from rag_playground.answer import RagAnswer, answer_question
 from rag_playground.ingest import ingest_file
-from rag_playground.vector_store import get_collection
+from rag_playground.vector_store import COLLECTION_NAME, get_collection
 
-COLLECTION_NAME: str = "documents"
 QUESTIONS_PATH: Path = Path("evals/questions.json")
 DOCUMENT_PATHS: list[Path] = [
     Path("exercises/data/handbook.md"),
