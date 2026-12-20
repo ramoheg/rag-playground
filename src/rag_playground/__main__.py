@@ -6,11 +6,8 @@ from anthropic import Anthropic
 from dotenv import find_dotenv, load_dotenv
 
 from rag_playground.answer import answer_question
-from rag_playground.ingest import ingest_file
-from rag_playground.vector_store import get_collection
-
-COLLECTION_NAME: str = "documents"
-DOCUMENT_EXTENSIONS: set[str] = {".md", ".txt"}
+from rag_playground.ingest import DOCUMENT_EXTENSIONS, ingest_file
+from rag_playground.vector_store import COLLECTION_NAME, get_collection
 
 
 def parse_args() -> argparse.Namespace:

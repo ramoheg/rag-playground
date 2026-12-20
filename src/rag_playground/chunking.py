@@ -19,7 +19,8 @@ def is_heading(paragraph: str) -> bool:
 
 
 def chunk_by_paragraph(text: str) -> list[str]:
-    paragraphs: list[str] = [chunk.strip() for chunk in text.split("\n\n")]
+    normalized: str = "\n".join(text.splitlines())
+    paragraphs: list[str] = [chunk.strip() for chunk in normalized.split("\n\n")]
     return [paragraph for paragraph in paragraphs if paragraph]
 
 

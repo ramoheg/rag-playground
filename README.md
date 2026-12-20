@@ -73,6 +73,60 @@ No answer found in the documents.
 The documents do not cover this question. There is no information about the date of the Christmas party in the provided sources.
 ```
 
+## Web API
+
+The same functionality is also available as a web API, built with FastAPI.
+
+Start the server:
+
+```powershell
+uv run uvicorn rag_playground.api:app --reload
+```
+
+Interactive documentation is available at http://127.0.0.1:8000/docs, where you can try every endpoint in the browser.
+
+### Endpoints
+
+| Method | Path | Description |
+|---|---|---|
+| `GET` | `/health` | Checks whether the server is running |
+| `POST` | `/ingest` | Uploads a document (`.md` or `.txt`) and adds it to the database |
+| `POST` | `/ask` | Answers a question based on the ingested documents |
+
+### Upload a document
+
+```powershell
+curl.exe -F "file=@exercises/data/handbook.md" http://127.0.0.1:8000/ingest
+```
+
+```json
+{"source": "handbook.md", "chunks": 15}
+```<>
+
+### Ask a question
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/ask `
+  -ContentType "application/json" `
+  -Body '{"question": "When do I need a doctor''s note?"}'
+```
+
+```json
+{
+  "answer": "A doctor's certificate is required from the fourth day of sick leave onward.",
+  "sources": ["Sick Leave"],
+  "found": true
+}
+```
+
+### Errors
+
+| Status | When |
+|---|---|
+| `400` | The uploaded file is not a `.md` or `.txt` file, not valid UTF-8 text, or empty |
+| `422` | The request is missing a required field, for example the question |
+| `503` | No documents have been ingested yet, or no Anthropic API key is configured |
+
 ## Evals
 
 The test set in `evals/questions.json` contains 23 questions about two example documents, an employee handbook and an IT guide. Each question defines what a correct result looks like:
@@ -109,6 +163,7 @@ With only one retrieved chunk, questions whose answer is spread across several c
 ```
 src/rag_playground/
 ├── __main__.py      # command line interface (ingest, ask)
+├── api.py           # web API (FastAPI)
 ├── chunking.py      # chunking strategies
 ├── ingest.py        # loads documents into the database
 ├── vector_store.py  # Chroma setup, storing and searching
@@ -120,7 +175,6 @@ evals/               # test questions and the eval script
 
 ## Roadmap
 
-- A web API with FastAPI
 - Splitting questions that ask several things into sub-questions before searching
 - Letting Claude judge answers in the evals, instead of only checking for exact facts
 - Support for PDF documents

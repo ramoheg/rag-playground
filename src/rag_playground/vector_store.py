@@ -5,6 +5,7 @@ from chromadb import Collection
 from chromadb.api.types import Metadata, Where
 
 DATABASE_PATH: str = "chroma_data"
+COLLECTION_NAME: str = "documents"
 
 
 class SearchHit(NamedTuple):
