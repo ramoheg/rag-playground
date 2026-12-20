@@ -163,6 +163,7 @@ With only one retrieved chunk, questions whose answer is spread across several c
 ```
 src/rag_playground/
 ├── __main__.py      # command line interface (ingest, ask)
+├── api.py           # web API (FastAPI)
 ├── chunking.py      # chunking strategies
 ├── ingest.py        # loads documents into the database
 ├── vector_store.py  # Chroma setup, storing and searching
@@ -174,7 +175,6 @@ evals/               # test questions and the eval script
 
 ## Roadmap
 
-- A web API with FastAPI
 - Splitting questions that ask several things into sub-questions before searching
 - Letting Claude judge answers in the evals, instead of only checking for exact facts
 - Support for PDF documents
